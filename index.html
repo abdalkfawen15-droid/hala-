@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>إلى حلا - هدية الحب والأغنية ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.5s ease;
+            position: relative;
+            direction: rtl;
+        }
+
+        body.stage1 { background-color: black; }
+        body.stage2, body.stage3, body.stage4, body.stage5, 
+        body.stage6, body.stage7, body.stage8, body.stage9, body.stage10 { background-color: #ffd1dc; }
+
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart-bg span {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.3;
+            animation: float 6s infinite linear;
+        }
+
+        .heart-bg span:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .heart-bg span:nth-child(2) { top: 20%; right: 15%; animation-delay: 2s; }
+        .heart-bg span:nth-child(3) { top: 70%; left: 20%; animation-delay: 1s; }
+        .heart-bg span:nth-child(4) { top: 40%; right: 30%; animation-delay: 3s; }
+        .heart-bg span:nth-child(5) { top: 80%; right: 40%; animation-delay: 4s; }
+        .heart-bg span:nth-child(6) { top: 15%; left: 50%; animation-delay: 5s; }
+        .heart-bg span:nth-child(7) { top: 60%; left: 80%; animation-delay: 2.5s; }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-20px) rotate(10deg); opacity: 0.5; }
+            100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+        }
+
+        .overlay-dark {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.35);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        body.stage1 .overlay-dark {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 20px;
+            max-width: 550px;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .heart-icon {
+            font-size: 80px;
+            color: white;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        h1, h2, p {
+            margin: 20px 0;
+            color: white;
+        }
+
+        .text-box {
+            display: inline-block;
+            background-color: black;
+            padding: 15px 25px;
+            border-radius: 15px;
+            border: 3px solid #ff69b4;
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .stage1 .text-box, .stage2 .text-box, .stage3 .text-box,
+        .stage4 .text-box, .stage5 .text-box, .stage6 .text-box,
+        .stage7 .text-box, .stage8 .text-box, .stage9 .text-box, .stage10 .text-box {
+            color: white;
+            background-color: black;
+            border: 3px solid #ff69b4;
+            border-radius: 15px;
+            padding: 15px 25px;
+        }
+
+        h1 { font-size: 32px; }
+        h2 { font-size: 28px; }
+        p { font-size: 24px; }
+
+        .photo {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin: 20px auto;
+            border: 5px solid white;
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        button {
+            background-color: white;
+            color: #333;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 20px 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: bold;
+            border: 2px solid transparent;
+            width: auto;
+            min-width: 150px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .button-container {
+            margin-top: auto;
+            padding: 20px 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .stage1 button {
+            background-color: #333;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .stage {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.stage1 .stage1,
+        body.stage2 .stage2,
+        body.stage3 .stage3,
+        body.stage4 .stage4,
+        body.stage5 .stage5,
+        body.stage6 .stage6,
+        body.stage7 .stage7,
+        body.stage8 .stage8,
+        body.stage9 .stage9,
+        body.stage10 .stage10 {
+            display: flex;
+        }
+
+        .stage {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heart-challenge {
+            font-size: 80px;
+            cursor: pointer;
+            display: inline-block;
+            margin: 20px;
+            transition: transform 0.2s, filter 0.2s;
+            user-select: none;
+            position: relative;
+            z-index: 2;
+        }
+
+        .pulse-heart {
+            animation: heartPulse 0.3s ease;
+        }
+
+        @keyframes heartPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        .typewriter {
+            display: inline-block;
+            white-space: pre-wrap;
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .music-player-card {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(6px);
+            border-radius: 40px;
+            padding: 25px 20px 35px;
+            width: 100%;
+            max-width: 450px;
+            margin: 20px auto;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.3), 0 0 0 3px #ff69b4;
+            text-align: center;
+        }
+
+        .music-player-card h3 {
+            color: #ffb6c1;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .music-cover-icon {
+            font-size: 70px;
+            background: #ffd1dc;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 15px auto;
+            box-shadow: 0 0 20px rgba(255,105,180,0.6);
+            animation: vinylRotate 4s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .music-cover-icon.playing {
+            animation-play-state: running;
+        }
+
+        @keyframes vinylRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .song-title {
+            color: white;
+            font-size: 22px;
+            background: #ff69b4;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 40px;
+            margin: 15px 0 10px;
+            font-weight: bold;
+        }
+
+        .audio-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0 10px;
+        }
+
+        .audio-btn {
+            background: white;
+            border: none;
+            font-size: 32px;
+            border-radius: 60px;
+            width: 60px;
+            height: 60px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+            padding: 0;
+            min-width: auto;
+        }
+
+        .audio-btn:hover {
+            transform: scale(1.08);
+            background-color: #ffb6c1;
+        }
+
+        .progress-container {
+            width: 90%;
+            margin: 15px auto 5px;
+        }
+
+        .time-slider {
+            width: 100%;
+            height: 5px;
+            -webkit-appearance: none;
+            background: #ffb6c1;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .time-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid #ff69b4;
+        }
+
+        .time-info {
+            display: flex;
+            justify-content: space-between;
+            color: white;
+            font-size: 14px;
+            margin-top: 8px;
+            font-family: monospace;
+        }
+
+        .final-message {
+            color: #666;
+            font-size: 18px;
+            margin-top: 20px;
+        }
+
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 30px;
+            animation: flyUp 1.5s ease-out forwards;
+        }
+
+        @keyframes flyUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 1; }
+            50% { transform: translateY(-50px) scale(1.2); opacity: 0.8; }
+            100% { transform: translateY(-150px) scale(0.8); opacity: 0; }
+        }
+
+        .back-home-btn {
+            background: rgba(0,0,0,0.6);
+            border: 1px solid white;
+            color: white;
+            margin-top: 15px;
+            padding: 8px 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body class="stage1">
+    <div class="heart-bg">
+        <span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span><span>❤️</span>
+    </div>
+    <div class="overlay-dark"></div>
+
+    <div class="container">
+        <div class="stage stage1">
+            <div class="content"><div class="heart-icon">❤️</div><div class="text-box"><h1 id="stage1-text" class="typewriter"></h1></div></div>
+            <div class="button-container"><button onclick="handleClickWithEffect(event, 2)">نعم</button></div>
+        </div>
+
+        <div class="stage stage2">
+            <div class="content"><img src="photo1.jpg" alt="صورتنا" class="photo" onerror="this.src='https://placehold.co/250x250/ffd1dc/333?text=✨🌹'"><div class="text-box"><h2 id="stage2-text" class="typewriter"></h2></div></div>
+            <div class="button-container"><button onclick="handleClickWithEffect(event, 3)">هلووو</button></div>
+        </div>
+
+        <div class="stage stage3">
+            <div class="content"><img src="photo2.jpg" alt="صورتنا" class="photo" onerror="this.src='https://placehold.co/250x250/ffd1dc/333?text=💕'"><div class="text-box"><h2 id="stage3-text" class="typewriter"></h2></div></div>
+            <div class="button-container"><button onclick="handleClickWithEffect(event, 4)">شو السؤال</button></div>
+        </div>
+
+        <div class="stage stage4">
+            <div class="content"><img src="photo3.jpg" alt="صورتنا" class="photo" onerror="this.src='https://placehold.co/250x250/ffd1dc/333?text=🌸'"><div class="text-box"><p id="stage4-text" class="typewriter"></p></div></div>
+            <div class="button-container"><button onclick="handleClickWithEffect(event, 5)">اي</button></div>
+        </div>
+
+        <div class="stage stage5">
+            <div class="content"><img src="photo4.jpg" alt="صورتنا" class="photo" onerror="this.src='https://placehold.co/250x250/ffd1dc/333?text=💖'"><div class="text-box"><h2 id="stage5-text" class="typewriter"></h2></div></div>
+            <div class="button-container"><button onclick="handleClickWithEffect(event, 6)">هاا 🫣</button></div>
+        </div>
+
+        <div class="stage stage6">
+            <div class="content"><img src="photo5.jpg" alt="صورتنا" class="photo" onerror="this.src='https://placehold.co/250x250/ffd1dc/333?text=😘'"><div class="text-box"><h2 id="stage6-text" class="typewriter"></h2></div></div>
+            <div class="button-container"><button onclick="handleClickWithEffect(event, 7)">مدري</button></div>
+        </div>
+
+        <div class="stage stage7">
+            <div class="content"><img src="photo6.jpg" alt="صورتنا" class="photo" onerror="this.src='https://placehold.co/250x250/ffd1dc/333?text=❤️'"><div class="text-box"><h2 id="stage7-text" class="typewriter"></h2></div>
+            <div class="heart-challenge" id="heartChallenge" onclick="handleHeartClickWithEffect(event)">❤️</div></div>
+        </div>
+
+        <div class="stage stage8">
+            <div class="content"><div class="text-box"><h2 id="stage8-text" class="typewriter"></h2></div></div>
+            <div class="button-container"><button onclick="handleClickWithEffect(event, 9)">وانا بحبك يروحي 💕🙃</button></div>
+        </div>
+
+        <div class="stage stage9">
+            <div class="content">
+                <div class="text-box"><h2 id="stage9-text" class="typewriter"></h2></div>
+                <div class="button-container">
+                    <button onclick="handleClickWithEffect(event, 10)">اعشقك واحبك❤️</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- المرحلة 10: مشغل الأغنية المضمنة -->
+        <div class="stage stage10">
+            <div class="content">
+                <div class="music-player-card">
+                    <div class="music-cover-icon" id="vinylDisc">
+                        <span>🎵</span>
+                    </div>
+                    <div class="song-title" id="songTitleDisplay">🎀 أغنية خاصة لحلاتي 🎀</div>
+                    
+                    <audio id="customAudioPlayer" preload="auto"></audio>
+                    
+                    <div class="audio-controls">
+                        <button class="audio-btn" id="playPauseBtn">▶️</button>
+                        <button class="audio-btn" id="stopBtn">⏹️</button>
+                    </div>
+
+                    <div class="progress-container">
+                        <input type="range" id="audioProgress" class="time-slider" value="0" step="0.01">
+                        <div class="time-info">
+                            <span id="currentTime">00:00</span>
+                            <span id="durationTime">00:00</span>
+                        </div>
+                    </div>
+
+                    <div class="upload-area" style="background: rgba(255,255,255,0.1);">
+                        <div class="file-name" style="color:#ffb6c1;">      </div>
+                        <div class="small-note"></div>
+                    </div>
+                    <button class="back-home-btn" onclick="handleClickWithEffect(event, 9)">🔙 رجوع</button>
+                </div>
+                <p class="final-message" style="margin-top: 10px;">بحبك حلا ❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let heartClicks = 0;
+        let audioElement = null;
+        let progressSlider = null;
+        let currentTimeSpan = null;
+        let durationSpan = null;
+        let playPauseBtn = null;
+        let stopBtn = null;
+        let vinylIcon = null;
+
+        const texts = {
+            stage1: "انتي حلا؟",
+            stage2: "هلو حلا ❤️",
+            stage3: "عندي الك سؤال",
+            stage4: "اسال؟",
+            stage5: " بتحبي احمد؟",
+            stage6: "شو الي ها🙄",
+            stage7: "اذا بتحبي احمد اضغطي على القلب",
+            stage8: "بحبك كثير يحياتي انتي 💕",
+            stage9: "رقَّت بِوَصفِ جمالكِ الأقوال ورأيتك فافتتنت بكِ العُذّالُ، وهبِ الإلهُ بِك الجمالَ تجمُلاً حتى كأنكِ للجمالِ • وَلَقدْ أراكِ كُسِيتِ أجمَلَ مَنظَرٍ وَمَعْ الجَمالِ سَكينةٌ وَوَقارُ واللّه ما طَلَعَتْ شَمْسٌ وَلا غَرَبت إلَّا وحُبُّكِ مَقرونٌ بِ                                                                                                                                 "
+        };
+
+        function typeWriter(elementId, text, speed = 80) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+            element.textContent = '';
+            let i = 0;
+            function write() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(write, speed);
+                }
+            }
+            write();
+        }
+
+        function changeStage(stageNumber) {
+            document.body.className = `stage${stageNumber}`;
+            const textKey = `stage${stageNumber}`;
+            if (texts[textKey] && stageNumber >= 1 && stageNumber <= 9) {
+                setTimeout(() => {
+                    typeWriter(`${textKey}-text`, texts[textKey], 80);
+                }, 100);
+            }
+            if (stageNumber === 7) {
+                heartClicks = 0;
+                const heart = document.getElementById('heartChallenge');
+                if (heart) heart.style.transform = 'scale(1)';
+            }
+            if (stageNumber === 10) {
+                initMusicStage();
+            }
+        }
+
+        function createHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.classList.add('floating-heart');
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1500);
+        }
+
+        function handleClickWithEffect(event, nextStage) {
+            const x = event.clientX;
+            const y = event.clientY;
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    createHeart(x + (Math.random() - 0.5) * 30, y + (Math.random() - 0.5) * 30);
+                }, i * 50);
+            }
+            changeStage(nextStage);
+        }
+
+        function handleHeartClickWithEffect(event) {
+            if (heartClicks < 3) {
+                heartClicks++;
+                const x = event.clientX;
+                const y = event.clientY;
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        createHeart(x + (Math.random() - 0.5) * 40, y + (Math.random() - 0.5) * 40);
+                    }, i * 50);
+                }
+                const heart = document.getElementById('heartChallenge');
+                heart.classList.add('pulse-heart');
+                setTimeout(() => heart.classList.remove('pulse-heart'), 300);
+                const scale = 1 + (heartClicks * 0.15);
+                heart.style.transform = `scale(${scale})`;
+                if (heartClicks === 3) {
+                    setTimeout(() => changeStage(8), 500);
+                }
+            }
+        }
+
+        // ========== مشغل الأغنية المضمنة (بدون رفع ملفات) ==========
+        function initMusicStage() {
+            audioElement = document.getElementById('customAudioPlayer');
+            progressSlider = document.getElementById('audioProgress');
+            currentTimeSpan = document.getElementById('currentTime');
+            durationSpan = document.getElementById('durationTime');
+            playPauseBtn = document.getElementById('playPauseBtn');
+            stopBtn = document.getElementById('stopBtn');
+            vinylIcon = document.getElementById('vinylDisc');
+            
+            if (!audioElement) return;
+
+            // 🎵🎵🎵 هنا ضعي رابط أغنيتك (MP3) 🎵🎵🎵
+            // 👇👇👇 استبدلي هذا الرابط برابط ملف الأغنية اللي عندك 👇👇👇
+            const songURL = "Hala.mp3";
+            // 👆👆👆 ضعي رابط الأغنية بدل هذا النص 👆👆👆
+            
+            // إذا كان الرابط تجريبي والموقع على سيرفر محلي، خلي الأغنية تتشغل
+            if (songURL !== "YOUR_SONG_URL_HERE.mp3") {
+                audioElement.src = songURL;
+                audioElement.load();
+                document.getElementById('songTitleDisplay').innerText = "اغنيتك المفضلة💕";
+            } else {
+                // إذا ما حطيتي رابط، تظهر رسالة بسيطة بدون إزعاج
+                console.log("الرجاء إضافة رابط الأغنية");
+                document.getElementById('songTitleDisplay').innerText = "✨ أضيفي أغنيتك ✨";
+            }
+
+            audioElement.removeEventListener('timeupdate', updateProgress);
+            audioElement.removeEventListener('loadedmetadata', onMetadataLoaded);
+            audioElement.removeEventListener('ended', onAudioEnded);
+            
+            audioElement.addEventListener('timeupdate', updateProgress);
+            audioElement.addEventListener('loadedmetadata', onMetadataLoaded);
+            audioElement.addEventListener('ended', onAudioEnded);
+            
+            if (progressSlider) {
+                progressSlider.addEventListener('input', seekAudio);
+            }
+            if (playPauseBtn) {
+                playPauseBtn.onclick = togglePlayPause;
+            }
+            if (stopBtn) {
+                stopBtn.onclick = stopAudio;
+            }
+            
+            if (playPauseBtn) playPauseBtn.innerHTML = '▶️';
+            if (vinylIcon) vinylIcon.classList.remove('playing');
+            updateTimeDisplay(0, 0);
+        }
+
+        function onMetadataLoaded() {
+            if (audioElement && durationSpan) {
+                const dur = audioElement.duration;
+                if (!isNaN(dur)) {
+                    durationSpan.innerText = formatTime(dur);
+                    if (progressSlider) progressSlider.max = dur;
+                }
+            }
+        }
+
+        function updateProgress() {
+            if (audioElement && progressSlider && currentTimeSpan) {
+                const current = audioElement.currentTime;
+                if (!isNaN(current)) {
+                    progressSlider.value = current;
+                    currentTimeSpan.innerText = formatTime(current);
+                }
+            }
+        }
+        
+        function seekAudio(e) {
+            if (audioElement && progressSlider) {
+                const val = parseFloat(progressSlider.value);
+                if (!isNaN(val) && isFinite(val)) {
+                    audioElement.currentTime = val;
+                }
+            }
+        }
+        
+        function togglePlayPause() {
+            if (!audioElement || !audioElement.src || audioElement.src === "") {
+                alert("💖 يلا حبيبتي، أضيفي رابط الأغنية في الكود أو حمّلي ملفك 🎶");
+                return;
+            }
+            if (audioElement.paused) {
+                audioElement.play().then(() => {
+                    if (playPauseBtn) playPauseBtn.innerHTML = '⏸️';
+                    if (vinylIcon) vinylIcon.classList.add('playing');
+                }).catch(err => {
+                    alert("يرجى الضغط على الصفحة أولاً للسماح بتشغيل الأغنية");
+                });
+            } else {
+                audioElement.pause();
+                if (playPauseBtn) playPauseBtn.innerHTML = '▶️';
+                if (vinylIcon) vinylIcon.classList.remove('playing');
+            }
+        }
+        
+        function stopAudio() {
+            if (audioElement) {
+                audioElement.pause();
+                audioElement.currentTime = 0;
+                if (playPauseBtn) playPauseBtn.innerHTML = '▶️';
+                if (vinylIcon) vinylIcon.classList.remove('playing');
+                if (progressSlider) progressSlider.value = 0;
+                if (currentTimeSpan) currentTimeSpan.innerText = formatTime(0);
+            }
+        }
+        
+        function onAudioEnded() {
+            if (playPauseBtn) playPauseBtn.innerHTML = '▶️';
+            if (vinylIcon) vinylIcon.classList.remove('playing');
+            if (progressSlider) progressSlider.value = 0;
+            if (currentTimeSpan) currentTimeSpan.innerText = formatTime(0);
+        }
+        
+        function formatTime(seconds) {
+            if (isNaN(seconds) || !isFinite(seconds)) return "00:00";
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        function updateTimeDisplay(curr, dur) {
+            if (currentTimeSpan) currentTimeSpan.innerText = formatTime(curr);
+            if (durationSpan) durationSpan.innerText = formatTime(dur);
+        }
+
+        window.onload = function() {
+            changeStage(1);
+            initMusicStage();
+        };
+    </script>
+</body>
+</html>
